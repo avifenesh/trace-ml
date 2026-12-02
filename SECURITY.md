@@ -86,8 +86,9 @@ The following properties must hold:
 - RustSec also reports unmaintained `proc-macro-error` through the same GTK3
   bindings. This is a transitive Tauri dependency rather than a direct Trace
   ML choice. Tauri 2.12 removes the earlier unmaintained `unic-*` dependencies.
-  The weekly audit remains blocking for vulnerability advisories; informational
-  maintenance warnings are reviewed before each release.
+  Scheduled audits open tracking issues for advisories. On a push, pull request
+  or manual run, vulnerability advisories fail the Rust audit check. Before
+  each release, run `cargo audit` in `src-tauri` and review maintenance warnings.
 - `chrono` is an optional dependency of `serde_with` through `tauri-utils`.
   Cargo includes it in the lockfile. The application does not enable the
   `chrono_0_4` feature. Review
