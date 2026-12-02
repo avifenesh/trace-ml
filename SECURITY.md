@@ -88,6 +88,13 @@ The following properties must hold:
   ML choice. Tauri 2.12 removes the earlier unmaintained `unic-*` dependencies.
   The weekly audit remains blocking for vulnerability advisories; informational
   maintenance warnings are reviewed before each release.
+- `chrono` is an optional dependency of `serde_with` through `tauri-utils`.
+  Cargo includes it in the lockfile. The application does not enable the
+  `chrono_0_4` feature. Review
+  [RUSTSEC-2026-0543](https://rustsec.org/advisories/RUSTSEC-2026-0543.html)
+  before a release by running `cargo tree --locked --all-features --target all -i chrono`
+  from `src-tauri`. If the command prints a dependency path, reassess the
+  shipped dependency and the features of the parent crate.
 - Links intentionally leave the application after exact authored-scope
   validation. The destination site remains outside Trace ML's security
   boundary.
