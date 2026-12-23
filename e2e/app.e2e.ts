@@ -460,8 +460,11 @@ test("a recorded comparison remains activity state rather than comprehension evi
   await expect(
     resource.getByText("opened · understanding still assessed separately"),
   ).toBeVisible();
+  // The page shows the opened state before the record reaches local storage.
+  await expect
+    .poll(async () => (await learnerRecord(page)).events.length)
+    .toBe(1);
   const exposureOnly = await learnerRecord(page);
-  expect(exposureOnly.events).toHaveLength(1);
   expect(exposureOnly.evidence).toEqual([]);
 
   await prediction.getByRole("radio", { name: "24", exact: true }).click();
